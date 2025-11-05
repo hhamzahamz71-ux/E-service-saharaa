@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Service Sahara - Détails</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-sun fa-2x"></i>
+                    <h1>E-Service Sahara</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#products">Produits</a></li>
+                        <li><a href="index.html#jobs">Emplois</a></li>
+                        <li><a href="auth.html" id="auth-link">Connexion</a></li>
+                        <li><a href="admin.html" id="admin-link" style="display:none;">Admin</a></li>
+                    </ul>
+                </nav>
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <div class="user-info">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" id="user-avatar">
+                        <span id="user-name">Utilisateur</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="#" id="dashboard-link">Tableau de Bord</a>
+                        <a href="#" id="profile-link">Mon Profil</a>
+                        <a href="#" id="logout-link">Déconnexion</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Profile Details Section -->
+        <section id="profile-details" class="details-section">
+            <div class="details-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Accueil</a> / <a href="index.html#services">Services</a> / <span>Détails du Profil</span>
+                </div>
+                <h1 class="details-title">Profil du Fournisseur</h1>
+            </div>
+
+            <div class="details-content">
+                <div class="details-main">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-image">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" id="detail-profile-image">
+                            </div>
+                            <div class="profile-info">
+                                <h2 id="detail-profile-name">Ahmed Benali</h2>
+                                <div class="profile-rating">
+                                    <span class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </span>
+                                    <span class="rating-value" id="detail-profile-rating">4.8</span>
+                                    <span class="rating-count">(24 avis)</span>
+                                </div>
+                                <div class="profile-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span id="detail-profile-location">Merzouga, Sahara</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-details">
+                            <div class="profile-description">
+                                <h3>À propos</h3>
+                                <p id="detail-profile-description">Plombier expérimenté avec 10 ans d'expérience dans la région du Sahara. Spécialisé dans la réparation et l'installation de systèmes de plomberie résidentiels et commerciaux.</p>
+                            </div>
+                            <div class="profile-contact">
+                                <h3>Informations de Contact</h3>
+                                <div class="contact-info">
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span id="detail-profile-phone">+212 600 111 222</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span id="detail-profile-email">ahmed@example.com</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span id="detail-profile-address">Merzouga, Sahara, Maroc</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services du Fournisseur -->
+                    <div class="provider-services">
+                        <h3>Services Offerts</h3>
+                        <div class="services-grid" id="provider-services-grid">
+                            <!-- Services will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-sidebar">
+                    <div class="sidebar-card">
+                        <h3>Statistiques</h3>
+                        <div class="stats-list">
+                            <div class="stat-item">
+                                <span class="stat-label">Services Actifs</span>
+                                <span class="stat-value" id="detail-services-count">5</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Produits en Vente</span>
+                                <span class="stat-value" id="detail-products-count">3</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Clients Satisfaits</span>
+                                <span class="stat-value" id="detail-clients-count">24</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Années d'Expérience</span>
+                                <span class="stat-value" id="detail-experience-years">10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Disponibilité</h3>
+                        <div class="availability">
+                            <div class="availability-item">
+                                <span class="day">Lundi - Vendredi</span>
+                                <span class="time">8h00 - 18h00</span>
+                            </div>
+                            <div class="availability-item">
+                                <span class="day">Samedi</span>
+                                <span class="time">9h00 - 16h00</span>
+                            </div>
+                            <div class="availability-item">
+                                <span class="day">Dimanche</span>
+                                <span class="time">Urgences uniquement</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Contact Rapide</h3>
+                        <div class="contact-actions">
+                            <button class="btn btn-primary" id="contact-btn">
+                                <i class="fas fa-phone"></i> Appeler
+                            </button>
+                            <button class="btn btn-secondary" id="message-btn">
+                                <i class="fas fa-envelope"></i> Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Details Section -->
+        <section id="service-details" class="details-section" style="display: none;">
+            <div class="details-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Accueil</a> / <a href="index.html#services">Services</a> / <span>Détails du Service</span>
+                </div>
+                <h1 class="details-title" id="service-detail-title">Réparation de Plomberie</h1>
+            </div>
+
+            <div class="details-content">
+                <div class="details-main">
+                    <div class="service-gallery">
+                        <div class="main-image">
+                            <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Service" id="service-detail-image">
+                        </div>
+                        <div class="image-thumbnails">
+                            <div class="thumbnail active">
+                                <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Service">
+                            </div>
+                            <div class="thumbnail">
+                                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Service">
+                            </div>
+                            <div class="thumbnail">
+                                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Service">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-info">
+                        <div class="service-meta">
+                            <div class="service-price" id="service-detail-price">200 MAD</div>
+                            <div class="service-rating">
+                                <span class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </span>
+                                <span class="rating-value" id="service-detail-rating">4.8</span>
+                                <span class="rating-count">(12 avis)</span>
+                            </div>
+                            <div class="service-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="service-detail-location">Merzouga</span>
+                            </div>
+                            <div class="service-category">
+                                <i class="fas fa-tag"></i>
+                                <span id="service-detail-category">Plomberie</span>
+                            </div>
+                        </div>
+
+                        <div class="service-description">
+                            <h3>Description du Service</h3>
+                            <p id="service-detail-description">Service de plomberie rapide et efficace pour toutes vos réparations. Fuites, éviers, toilettes, etc. Intervention sous 2 heures. Garantie sur les réparations. Matériaux de qualité fournis.</p>
+                        </div>
+
+                        <div class="service-features">
+                            <h3>Ce service comprend</h3>
+                            <ul id="service-detail-features">
+                                <li><i class="fas fa-check"></i> Diagnostic gratuit</li>
+                                <li><i class="fas fa-check"></i> Réparation garantie</li>
+                                <li><i class="fas fa-check"></i> Intervention rapide</li>
+                                <li><i class="fas fa-check"></i> Matériaux inclus</li>
+                                <li><i class="fas fa-check"></i> Conseils d'entretien</li>
+                            </ul>
+                        </div>
+
+                        <div class="service-provider">
+                            <h3>À propos du Fournisseur</h3>
+                            <div class="provider-card">
+                                <div class="provider-image">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Provider">
+                                </div>
+                                <div class="provider-info">
+                                    <h4 id="service-provider-name">Ahmed Benali</h4>
+                                    <div class="provider-rating">
+                                        <span class="rating-stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </span>
+                                        <span class="rating-value">4.8</span>
+                                    </div>
+                                    <div class="provider-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Merzouga</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline" id="view-provider-profile">Voir Profil</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-sidebar">
+                    <div class="booking-card">
+                        <h3>Réserver ce Service</h3>
+                        <div class="booking-price">
+                            <span class="price-label">Prix du service</span>
+                            <span class="price-amount" id="booking-service-price">200 MAD</span>
+                        </div>
+                        
+                        <form class="booking-form">
+                            <div class="form-group">
+                                <label for="booking-date">Date souhaitée</label>
+                                <input type="date" id="booking-date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="booking-time">Heure souhaitée</label>
+                                <select id="booking-time" class="form-control" required>
+                                    <option value="">Choisir une heure</option>
+                                    <option value="08:00">08:00</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="booking-address">Adresse d'intervention</label>
+                                <textarea id="booking-address" class="form-control" rows="3" placeholder="Votre adresse complète" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="booking-notes">Notes supplémentaires</label>
+                                <textarea id="booking-notes" class="form-control" rows="3" placeholder="Détails supplémentaires sur le problème..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-booking">
+                                <i class="fas fa-calendar-check"></i> Réserver Maintenant
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Informations Importantes</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Intervention sous 2h</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Garantie 30 jours</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-tools"></i>
+                                <span>Matériaux inclus</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Paiement sécurisé</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Details Section -->
+        <section id="product-details" class="details-section" style="display: none;">
+            <div class="details-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Accueil</a> / <a href="index.html#products">Produits</a> / <span>Détails du Produit</span>
+                </div>
+                <h1 class="details-title" id="product-detail-title">Miel Naturel du Sahara</h1>
+            </div>
+
+            <div class="details-content">
+                <div class="details-main">
+                    <div class="product-gallery">
+                        <div class="main-image">
+                            <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Product" id="product-detail-image">
+                        </div>
+                        <div class="image-thumbnails">
+                            <div class="thumbnail active">
+                                <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Product">
+                            </div>
+                            <div class="thumbnail">
+                                <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Product">
+                            </div>
+                            <div class="thumbnail">
+                                <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Product">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-info">
+                        <div class="product-meta">
+                            <div class="product-price" id="product-detail-price">120 MAD</div>
+                            <div class="product-rating">
+                                <span class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </span>
+                                <span class="rating-value" id="product-detail-rating">4.7</span>
+                                <span class="rating-count">(18 avis)</span>
+                            </div>
+                            <div class="product-stock">
+                                <i class="fas fa-box"></i>
+                                <span id="product-detail-stock">En stock (15 unités)</span>
+                            </div>
+                            <div class="product-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="product-detail-location">Zagora</span>
+                            </div>
+                            <div class="product-category">
+                                <i class="fas fa-tag"></i>
+                                <span id="product-detail-category">Miel Naturel</span>
+                            </div>
+                        </div>
+
+                        <div class="product-description">
+                            <h3>Description du Produit</h3>
+                            <p id="product-detail-description">Miel 100% naturel récolté dans les oasis du Sahara. Goût unique, propriétés médicinales, production limitée. Récolté manuellement selon des méthodes traditionnelles.</p>
+                        </div>
+
+                        <div class="product-features">
+                            <h3>Caractéristiques</h3>
+                            <ul id="product-detail-features">
+                                <li><i class="fas fa-check"></i> 100% naturel et pur</li>
+                                <li><i class="fas fa-check"></i> Production biologique</li>
+                                <li><i class="fas fa-check"></i> Riche en antioxydants</li>
+                                <li><i class="fas fa-check"></i> Goût unique du Sahara</li>
+                                <li><i class="fas fa-check"></i> Emballage écologique</li>
+                            </ul>
+                        </div>
+
+                        <div class="product-seller">
+                            <h3>À propos du Vendeur</h3>
+                            <div class="seller-card">
+                                <div class="seller-image">
+                                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Seller">
+                                </div>
+                                <div class="seller-info">
+                                    <h4 id="product-seller-name">Fatima Zahra</h4>
+                                    <div class="seller-rating">
+                                        <span class="rating-stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </span>
+                                        <span class="rating-value">4.6</span>
+                                    </div>
+                                    <div class="seller-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Zagora</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline" id="view-seller-profile">Voir Profil</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-sidebar">
+                    <div class="purchase-card">
+                        <h3>Acheter ce Produit</h3>
+                        <div class="purchase-price">
+                            <span class="price-label">Prix unitaire</span>
+                            <span class="price-amount" id="purchase-product-price">120 MAD</span>
+                        </div>
+                        
+                        <form class="purchase-form">
+                            <div class="form-group">
+                                <label for="quantity">Quantité</label>
+                                <div class="quantity-selector">
+                                    <button type="button" class="quantity-btn" id="decrease-quantity">-</button>
+                                    <input type="number" id="quantity" class="form-control" value="1" min="1" max="15">
+                                    <button type="button" class="quantity-btn" id="increase-quantity">+</button>
+                                </div>
+                            </div>
+                            <div class="total-price">
+                                <span class="total-label">Total</span>
+                                <span class="total-amount" id="total-product-price">120 MAD</span>
+                            </div>
+                            
+                            <div class="delivery-options">
+                                <h4>Options de Livraison</h4>
+                                <div class="delivery-option">
+                                    <input type="radio" id="delivery-standard" name="delivery" value="standard" checked>
+                                    <label for="delivery-standard">
+                                        <span class="option-name">Livraison Standard</span>
+                                        <span class="option-price">+20 MAD</span>
+                                        <span class="option-time">3-5 jours</span>
+                                    </label>
+                                </div>
+                                <div class="delivery-option">
+                                    <input type="radio" id="delivery-express" name="delivery" value="express">
+                                    <label for="delivery-express">
+                                        <span class="option-name">Livraison Express</span>
+                                        <span class="option-price">+40 MAD</span>
+                                        <span class="option-time">1-2 jours</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-purchase">
+                                <i class="fas fa-shopping-cart"></i> Acheter Maintenant
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-cart">
+                                <i class="fas fa-heart"></i> Ajouter aux Favoris
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Livraison & Retours</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <i class="fas fa-shipping-fast"></i>
+                                <span>Livraison dans tout le Sahara</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-undo"></i>
+                                <span>Retours sous 14 jours</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Garantie satisfaction</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Paiement sécurisé</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Job Details Section -->
+        <section id="job-details" class="details-section" style="display: none;">
+            <div class="details-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Accueil</a> / <a href="index.html#jobs">Emplois</a> / <span>Détails de l'Offre</span>
+                </div>
+                <h1 class="details-title" id="job-detail-title">Assistant Plombier</h1>
+            </div>
+
+            <div class="details-content">
+                <div class="details-main">
+                    <div class="job-info">
+                        <div class="job-meta">
+                            <div class="job-salary" id="job-detail-salary">120 MAD/jour</div>
+                            <div class="job-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="job-detail-location">Merzouga</span>
+                            </div>
+                            <div class="job-category">
+                                <i class="fas fa-tag"></i>
+                                <span id="job-detail-category">Plomberie</span>
+                            </div>
+                            <div class="job-people">
+                                <i class="fas fa-users"></i>
+                                <span id="job-detail-people">2 personnes requises</span>
+                            </div>
+                            <div class="job-type">
+                                <i class="fas fa-briefcase"></i>
+                                <span id="job-detail-type">Temps plein</span>
+                            </div>
+                        </div>
+
+                        <div class="job-description">
+                            <h3>Description du Poste</h3>
+                            <p id="job-detail-description">Recherche assistant plombier pour travaux de maintenance et installation. Formation fournie, permis requis. Poste idéal pour débutant motivé souhaitant apprendre le métier.</p>
+                        </div>
+
+                        <div class="job-tasks">
+                            <h3>Tâches Principales</h3>
+                            <ul id="job-detail-tasks">
+                                <li><i class="fas fa-check"></i> Assistance aux installations de plomberie</li>
+                                <li><i class="fas fa-check"></i> Maintenance préventive des systèmes</li>
+                                <li><i class="fas fa-check"></i> Service client et support technique</li>
+                                <li><i class="fas fa-check"></i> Gestion des stocks de matériaux</li>
+                                <li><i class="fas fa-check"></i> Participation aux chantiers</li>
+                            </ul>
+                        </div>
+
+                        <div class="job-requirements">
+                            <h3>Exigences</h3>
+                            <ul id="job-detail-requirements">
+                                <li><i class="fas fa-check"></i> Permis de conduire valide</li>
+                                <li><i class="fas fa-check"></i> Motivation et sérieux</li>
+                                <li><i class="fas fa-check"></i> Capacité à travailler en équipe</li>
+                                <li><i class="fas fa-check"></i> Bonne condition physique</li>
+                                <li><i class="fas fa-check"></i> Disponibilité immédiate</li>
+                            </ul>
+                        </div>
+
+                        <div class="job-benefits">
+                            <h3>Avantages</h3>
+                            <ul id="job-detail-benefits">
+                                <li><i class="fas fa-check"></i> Formation professionnelle fournie</li>
+                                <li><i class="fas fa-check"></i> Évolution de carrière possible</li>
+                                <li><i class="fas fa-check"></i> Horaires flexibles</li>
+                                <li><i class="fas fa-check"></i> Travail en extérieur</li>
+                                <li><i class="fas fa-check"></i> Environnement dynamique</li>
+                            </ul>
+                        </div>
+
+                        <div class="job-employer">
+                            <h3>À propos de l'Employeur</h3>
+                            <div class="employer-card">
+                                <div class="employer-image">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Employer">
+                                </div>
+                                <div class="employer-info">
+                                    <h4 id="job-employer-name">Ahmed Benali</h4>
+                                    <div class="employer-rating">
+                                        <span class="rating-stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </span>
+                                        <span class="rating-value">4.8</span>
+                                    </div>
+                                    <div class="employer-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Merzouga</span>
+                                    </div>
+                                    <div class="employer-description">
+                                        <p>Entrepreneur en plomberie avec 10 ans d'expérience dans la région du Sahara.</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline" id="view-employer-profile">Voir Profil</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-sidebar">
+                    <div class="application-card">
+                        <h3>Postuler à cette Offre</h3>
+                        <div class="application-info">
+                            <div class="application-stat">
+                                <i class="fas fa-users"></i>
+                                <span>12 candidatures déjà reçues</span>
+                            </div>
+                            <div class="application-deadline">
+                                <i class="fas fa-clock"></i>
+                                <span>Clôture dans 5 jours</span>
+                            </div>
+                        </div>
+                        
+                        <form class="application-form">
+                            <div class="form-group">
+                                <label for="applicant-name">Nom Complet</label>
+                                <input type="text" id="applicant-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="applicant-email">Email</label>
+                                <input type="email" id="applicant-email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="applicant-phone">Téléphone</label>
+                                <input type="tel" id="applicant-phone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="applicant-location">Ville de Résidence</label>
+                                <input type="text" id="applicant-location" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="applicant-experience">Expérience (années)</label>
+                                <input type="number" id="applicant-experience" class="form-control" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="applicant-message">Lettre de Motivation</label>
+                                <textarea id="applicant-message" class="form-control" rows="4" placeholder="Pourquoi êtes-vous intéressé par ce poste?" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="applicant-cv">CV (PDF)</label>
+                                <input type="file" id="applicant-cv" class="form-control" accept=".pdf">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-apply">
+                                <i class="fas fa-paper-plane"></i> Postuler Maintenant
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Informations Clés</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Début immédiat</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Horaires flexibles</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Formation fournie</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Évolution possible</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-Service Sahara</h3>
+                    <p>Connecter les personnes à travers la région du Sahara avec des services de qualité, produits authentiques et opportunités d'emploi.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#products">Produits</a></li>
+                        <li><a href="index.html#jobs">Emplois</a></li>
+                        <li><a href="auth.html">Connexion/Inscription</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contactez-Nous</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Merzouga, Sahara, Maroc</li>
+                        <li><i class="fas fa-phone"></i> +212 600 123 456</li>
+                        <li><i class="fas fa-envelope"></i> info@eservicesahara.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 E-Service Sahara. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // JavaScript pour la gestion des détails
+        document.addEventListener('DOMContentLoaded', function() {
+            // Récupérer les paramètres d'URL pour déterminer quelle section afficher
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type');
+            const id = urlParams.get('id');
+
+            // Masquer toutes les sections de détails d'abord
+            document.querySelectorAll('.details-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Afficher la section appropriée selon le type
+            if (type === 'profile') {
+                document.getElementById('profile-details').style.display = 'block';
+                loadProfileDetails(id);
+            } else if (type === 'service') {
+                document.getElementById('service-details').style.display = 'block';
+                loadServiceDetails(id);
+            } else if (type === 'product') {
+                document.getElementById('product-details').style.display = 'block';
+                loadProductDetails(id);
+            } else if (type === 'job') {
+                document.getElementById('job-details').style.display = 'block';
+                loadJobDetails(id);
+            }
+
+            // Gestionnaire pour les boutons de profil
+            document.getElementById('view-provider-profile')?.addEventListener('click', function() {
+                window.location.href = 'details.html?type=profile&id=1';
+            });
+
+            document.getElementById('view-seller-profile')?.addEventListener('click', function() {
+                window.location.href = 'details.html?type=profile&id=2';
+            });
+
+            document.getElementById('view-employer-profile')?.addEventListener('click', function() {
+                window.location.href = 'details.html?type=profile&id=1';
+            });
+
+            // Gestionnaire pour le sélecteur de quantité
+            const quantityInput = document.getElementById('quantity');
+            const decreaseBtn = document.getElementById('decrease-quantity');
+            const increaseBtn = document.getElementById('increase-quantity');
+            const totalPriceElement = document.getElementById('total-product-price');
+
+            if (decreaseBtn && increaseBtn && quantityInput && totalPriceElement) {
+                const unitPrice = 120; // Prix unitaire du produit
+                
+                decreaseBtn.addEventListener('click', function() {
+                    if (quantityInput.value > 1) {
+                        quantityInput.value = parseInt(quantityInput.value) - 1;
+                        updateTotalPrice();
+                    }
+                });
+
+                increaseBtn.addEventListener('click', function() {
+                    if (quantityInput.value < 15) { // Maximum basé sur le stock
+                        quantityInput.value = parseInt(quantityInput.value) + 1;
+                        updateTotalPrice();
+                    }
+                });
+
+                quantityInput.addEventListener('change', function() {
+                    if (quantityInput.value < 1) quantityInput.value = 1;
+                    if (quantityInput.value > 15) quantityInput.value = 15;
+                    updateTotalPrice();
+                });
+
+                function updateTotalPrice() {
+                    const quantity = parseInt(quantityInput.value);
+                    const total = unitPrice * quantity;
+                    totalPriceElement.textContent = total + ' MAD';
+                }
+            }
+
+            // Gestionnaire pour les miniatures d'image
+            document.querySelectorAll('.thumbnail').forEach(thumbnail => {
+                thumbnail.addEventListener('click', function() {
+                    // Retirer la classe active de toutes les miniatures
+                    document.querySelectorAll('.thumbnail').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    
+                    // Ajouter la classe active à la miniature cliquée
+                    this.classList.add('active');
+                    
+                    // Mettre à jour l'image principale
+                    const mainImage = this.closest('.details-section').querySelector('.main-image img');
+                    const thumbnailSrc = this.querySelector('img').src;
+                    mainImage.src = thumbnailSrc.replace('w=200', 'w=800');
+                });
+            });
+
+            // Gestionnaire pour les formulaires
+            document.querySelectorAll('.booking-form, .purchase-form, .application-form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Votre demande a été envoyée avec succès! Nous vous contacterons bientôt.');
+                });
+            });
+
+            // Gestionnaire pour les boutons de contact
+            document.getElementById('contact-btn')?.addEventListener('click', function() {
+                alert('Appel en cours vers +212 600 111 222...');
+            });
+
+            document.getElementById('message-btn')?.addEventListener('click', function() {
+                window.location.href = 'mailto:ahmed@example.com?subject=Contact depuis E-Service Sahara';
+            });
+        });
+
+        // Fonctions de chargement des détails (simulées)
+        function loadProfileDetails(id) {
+            // Dans une application réelle, cela récupérerait les données d'une API
+            console.log('Chargement des détails du profil ID:', id);
+        }
+
+        function loadServiceDetails(id) {
+            console.log('Chargement des détails du service ID:', id);
+        }
+
+        function loadProductDetails(id) {
+            console.log('Chargement des détails du produit ID:', id);
+        }
+
+        function loadJobDetails(id) {
+            console.log('Chargement des détails de l\'emploi ID:', id);
+        }
+    </script>
+</body>
+</html>

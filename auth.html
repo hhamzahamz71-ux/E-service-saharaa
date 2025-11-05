@@ -1,0 +1,214 @@
+<!-- auth.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Service Sahara - Connexion/Inscription</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="logo">
+                <i class="fas fa-sun fa-2x"></i>
+                <h1>E-Service Sahara</h1>
+            </div>
+            <p>Connectez-vous aux services de la région du Sahara</p>
+        </div>
+
+        <div class="auth-tabs">
+            <div class="tab active" id="login-tab">Connexion</div>
+            <div class="tab" id="register-tab">Inscription</div>
+        </div>
+
+        <div class="auth-content">
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de Passe</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Se souvenir de moi
+                    </label>
+                    <a href="#" class="forgot-password">Mot de passe oublié?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-auth">Se Connecter</button>
+                <div class="auth-divider">
+                    <span>Ou continuer avec</span>
+                </div>
+                <div class="social-auth">
+                    <button type="button" class="btn btn-social btn-google">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="btn btn-social btn-facebook">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="firstName">Prénom</label>
+                    <input type="text" id="firstName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Nom</label>
+                    <input type="text" id="lastName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Mot de Passe</label>
+                    <input type="password" id="registerPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmer le Mot de Passe</label>
+                    <input type="password" id="confirmPassword" class="form-control" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span class="checkmark"></span>
+                        J'accepte les <a href="#">Conditions d'Utilisation</a> et la <a href="#">Politique de Confidentialité</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-auth">Créer un Compte</button>
+                <div class="auth-divider">
+                    <span>Ou continuer avec</span>
+                </div>
+                <div class="social-auth">
+                    <button type="button" class="btn btn-social btn-google">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="btn btn-social btn-facebook">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="auth-footer">
+            <p>En continuant, vous acceptez les <a href="#">Conditions d'Utilisation</a> d'E-Service Sahara et reconnaissez avoir lu notre <a href="#">Politique de Confidentialité</a>.</p>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        const loginTab = document.getElementById('login-tab');
+        const registerTab = document.getElementById('register-tab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            loginForm.classList.add('active');
+            registerForm.classList.remove('active');
+        });
+
+        registerTab.addEventListener('click', () => {
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            registerForm.classList.add('active');
+            loginForm.classList.remove('active');
+        });
+
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // In a real app, this would be an API call
+            // For demo purposes, we'll simulate a successful login
+            if (email && password) {
+                // Store user data in localStorage
+                const userData = {
+                    id: Date.now(),
+                    firstName: 'Demo',
+                    lastName: 'Utilisateur',
+                    email: email,
+                    phone: '+212 600 123 456',
+                    description: 'Fournisseur de services dans la région du Sahara',
+                    location: 'Merzouga',
+                    rating: 4.5,
+                    image: 'https://randomuser.me/api/portraits/men/32.jpg',
+                    role: email === 'admin@eservice.com' ? 'admin' : 'user'
+                };
+                
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                // Redirect to main page
+                window.location.href = 'index.html';
+            } else {
+                alert('Veuillez remplir tous les champs');
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Les mots de passe ne correspondent pas');
+                return;
+            }
+            
+            // In a real app, this would be an API call
+            // For demo purposes, we'll simulate a successful registration
+            if (firstName && lastName && email && password) {
+                // Store user data in localStorage
+                const userData = {
+                    id: Date.now(),
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email,
+                    phone: '',
+                    description: '',
+                    location: '',
+                    rating: 0,
+                    image: 'https://randomuser.me/api/portraits/men/32.jpg',
+                    role: 'user'
+                };
+                
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                // Add to users list
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                users.push(userData);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Redirect to main page
+                window.location.href = 'index.html';
+            } else {
+                alert('Veuillez remplir tous les champs');
+            }
+        });
+
+        // Check if user is already logged in
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

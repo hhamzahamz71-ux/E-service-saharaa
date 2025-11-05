@@ -1,0 +1,309 @@
+/* Payment Specific Styles */
+.payment-modal {
+    max-width: 500px;
+}
+
+.payment-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--sand-light);
+}
+
+.payment-header h2 {
+    color: var(--desert-blue);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.payment-header h2 i {
+    color: var(--desert-green);
+}
+
+.payment-header p {
+    color: var(--sand-dark);
+    font-size: 0.95rem;
+}
+
+.payment-content {
+    margin-bottom: 20px;
+}
+
+.payment-summary {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 2px solid var(--sand-light);
+}
+
+.summary-item h3 {
+    color: var(--desert-blue);
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.summary-item p {
+    color: var(--sand-dark);
+    font-size: 0.9rem;
+}
+
+.price-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--sand-medium);
+}
+
+.price-label {
+    color: var(--desert-blue);
+    font-weight: 500;
+}
+
+.price-amount {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--sunset-red);
+}
+
+.currency {
+    color: var(--sand-dark);
+    font-weight: 500;
+}
+
+.payment-form {
+    margin-top: 25px;
+}
+
+.payment-methods {
+    margin-bottom: 25px;
+}
+
+.method-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: var(--sand-light);
+    padding: 5px;
+    border-radius: 12px;
+}
+
+.method-tab {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 500;
+    color: var(--sand-dark);
+}
+
+.method-tab.active {
+    background: white;
+    color: var(--sunset-orange);
+    box-shadow: var(--shadow);
+}
+
+.method-tab:hover:not(.active) {
+    color: var(--desert-blue);
+}
+
+.method-content {
+    display: none;
+}
+
+.method-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sand-dark);
+    z-index: 2;
+}
+
+.input-with-icon .form-control {
+    padding-left: 45px;
+}
+
+#card-number {
+    letter-spacing: 1px;
+    font-family: 'Courier New', monospace;
+}
+
+.paypal-info {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.paypal-info i {
+    color: #003087;
+    margin-bottom: 15px;
+}
+
+.paypal-info p {
+    color: var(--sand-dark);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.btn-paypal {
+    background: #003087;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.btn-paypal:hover {
+    background: #002266;
+}
+
+.security-features {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 25px 0;
+    padding: 15px;
+    background: var(--sand-light);
+    border-radius: 8px;
+}
+
+.security-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--desert-green);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.btn-pay {
+    background: var(--desert-green);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.btn-pay:hover {
+    background: #238f7c;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(42, 157, 143, 0.3);
+}
+
+/* Card input formatting */
+#card-number {
+    background-image: linear-gradient(45deg, transparent 50%, var(--sand-light) 50%);
+    background-position: 96% 50%;
+    background-size: 8px 8px;
+    background-repeat: no-repeat;
+}
+
+#expiry-date, #cvv {
+    text-align: center;
+    font-family: 'Courier New', monospace;
+}
+
+/* Loading animation for payment processing */
+.payment-processing {
+    position: relative;
+}
+
+.payment-processing::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.payment-processing::before {
+    content: 'Processing...';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    color: var(--desert-blue);
+    font-weight: 600;
+}
+
+/* Success animation */
+.payment-success {
+    animation: successPulse 0.5s ease;
+}
+
+@keyframes successPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive payment styles */
+@media (max-width: 480px) {
+    .payment-modal {
+        margin: 10px;
+        padding: 20px 15px;
+    }
+    
+    .method-tabs {
+        flex-direction: column;
+    }
+    
+    .security-features {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .price-display {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .price-amount {
+        font-size: 1.5rem;
+    }
+}

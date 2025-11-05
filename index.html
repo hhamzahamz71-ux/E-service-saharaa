@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Service Sahara - Plateforme de Services</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="payment.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-sun fa-2x"></i>
+                    <h1>E-Service Sahara</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Accueil</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#products">Produits</a></li>
+                        <li><a href="#jobs">Emplois</a></li>
+                        <li><a href="auth.html" id="auth-link">Connexion</a></li>
+                        <li><a href="admin.html" id="admin-link" style="display:none;">Admin</a></li>
+                    </ul>
+                </nav>
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <div class="user-info">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" id="user-avatar">
+                        <span id="user-name">Utilisateur</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="#" id="dashboard-link">Tableau de Bord</a>
+                        <a href="#" id="profile-link">Mon Profil</a>
+                        <a href="#" id="logout-link">Déconnexion</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Découvrez les Services dans la Région du Sahara</h2>
+            <p>Trouvez des services locaux, produits authentiques et opportunités d'emploi à travers la région du Sahara marocain</p>
+            <div class="search-bar">
+                <input type="text" id="global-search" placeholder="Rechercher services, produits ou emplois...">
+                <button id="search-btn"><i class="fas fa-search"></i> Rechercher</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>250+</h3>
+                    <p>Services</p>
+                </div>
+                <div class="stat">
+                    <h3>150+</h3>
+                    <p>Produits</p>
+                </div>
+                <div class="stat">
+                    <h3>80+</h3>
+                    <p>Emplois</p>
+                </div>
+                <div class="stat">
+                    <h3>500+</h3>
+                    <p>Utilisateurs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Dashboard Section (Visible when logged in) -->
+        <section id="dashboard" class="dashboard" style="display: none;">
+            <div class="dashboard-header">
+                <h2>Mon Tableau de Bord</h2>
+                <div class="dashboard-actions">
+                    <button class="btn btn-primary" id="add-service-btn">
+                        <i class="fas fa-plus"></i> Ajouter Service
+                    </button>
+                    <button class="btn btn-primary" id="add-product-btn">
+                        <i class="fas fa-plus"></i> Ajouter Produit
+                    </button>
+                    <button class="btn btn-primary" id="add-job-btn">
+                        <i class="fas fa-plus"></i> Poster une Offre
+                    </button>
+                </div>
+            </div>
+            
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <div class="stat-number" id="services-count">0</div>
+                    <div class="stat-label">Mes Services</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-number" id="products-count">0</div>
+                    <div class="stat-label">Mes Produits</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="stat-number" id="jobs-count">0</div>
+                    <div class="stat-label">Mes Offres</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-number" id="rating-avg">0.0</div>
+                    <div class="stat-label">Note Moyenne</div>
+                </div>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="my-services">Mes Services</div>
+                <div class="tab" data-tab="my-products">Mes Produits</div>
+                <div class="tab" data-tab="my-jobs">Mes Offres d'Emploi</div>
+            </div>
+            
+            <div class="tab-content active" id="my-services">
+                <div class="cards-grid" id="my-services-grid">
+                    <!-- User's services will be displayed here -->
+                </div>
+            </div>
+            
+            <div class="tab-content" id="my-products">
+                <div class="cards-grid" id="my-products-grid">
+                    <!-- User's products will be displayed here -->
+                </div>
+            </div>
+            
+            <div class="tab-content" id="my-jobs">
+                <div class="cards-grid" id="my-jobs-grid">
+                    <!-- User's jobs will be displayed here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <h2 class="section-title">Services Populaires</h2>
+            <div class="filters">
+                <select class="filter-select" id="service-category">
+                    <option value="">Toutes les Catégories</option>
+                    <option value="Plomberie">Plomberie</option>
+                    <option value="Électricité">Électricité</option>
+                    <option value="Menuiserie">Menuiserie</option>
+                    <option value="Ménage">Ménage</option>
+                    <option value="Jardinage">Jardinage</option>
+                    <option value="Construction">Construction</option>
+                    <option value="Tourisme">Tourisme</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Réparation">Réparation</option>
+                    <option value="Cuisine">Cuisine</option>
+                </select>
+                <select class="filter-select" id="service-location">
+                    <option value="">Toutes les Villes</option>
+                    <option value="Merzouga">Merzouga</option>
+                    <option value="Zagora">Zagora</option>
+                    <option value="Erfoud">Erfoud</option>
+                    <option value="Rissani">Rissani</option>
+                    <option value="Tinghir">Tinghir</option>
+                    <option value="Ouarzazate">Ouarzazate</option>
+                </select>
+                <select class="filter-select" id="service-sort">
+                    <option value="rating">Trier par Note</option>
+                    <option value="price-low">Prix: Croissant</option>
+                    <option value="price-high">Prix: Décroissant</option>
+                </select>
+            </div>
+            <div class="cards-grid" id="services-grid">
+                <!-- Services will be dynamically added here -->
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products">
+            <h2 class="section-title">Produits du Sahara</h2>
+            <div class="filters">
+                <select class="filter-select" id="product-category">
+                    <option value="">Toutes les Catégories</option>
+                    <option value="Miel Naturel">Miel Naturel</option>
+                    <option value="Lait Naturel">Lait Naturel</option>
+                    <option value="Dattes">Dattes</option>
+                    <option value="Artisanat">Artisanat</option>
+                    <option value="Tapis">Tapis</option>
+                    <option value="Poterie">Poterie</option>
+                    <option value="Huile d'Argan">Huile d'Argan</option>
+                    <option value="Épices">Épices</option>
+                    <option value="Vêtements Traditionnels">Vêtements Traditionnels</option>
+                </select>
+                <select class="filter-select" id="product-location">
+                    <option value="">Toutes les Villes</option>
+                    <option value="Merzouga">Merzouga</option>
+                    <option value="Zagora">Zagora</option>
+                    <option value="Erfoud">Erfoud</option>
+                    <option value="Rissani">Rissani</option>
+                    <option value="Tinghir">Tinghir</option>
+                    <option value="Ouarzazate">Ouarzazate</option>
+                </select>
+                <select class="filter-select" id="product-sort">
+                    <option value="rating">Trier par Note</option>
+                    <option value="price-low">Prix: Croissant</option>
+                    <option value="price-high">Prix: Décroissant</option>
+                </select>
+            </div>
+            <div class="cards-grid" id="products-grid">
+                <!-- Products will be dynamically added here -->
+            </div>
+        </section>
+
+        <!-- Jobs Section -->
+        <section id="jobs">
+            <h2 class="section-title">Offres d'Emploi</h2>
+            <div class="filters">
+                <select class="filter-select" id="job-category">
+                    <option value="">Tous les Types</option>
+                    <option value="Tourisme">Tourisme</option>
+                    <option value="Construction">Construction</option>
+                    <option value="Agriculture">Agriculture</option>
+                    <option value="Hôtellerie">Hôtellerie</option>
+                    <option value="Artisanat">Artisanat</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Enseignement">Enseignement</option>
+                </select>
+                <select class="filter-select" id="job-location">
+                    <option value="">Toutes les Villes</option>
+                    <option value="Merzouga">Merzouga</option>
+                    <option value="Zagora">Zagora</option>
+                    <option value="Erfoud">Erfoud</option>
+                    <option value="Rissani">Rissani</option>
+                    <option value="Tinghir">Tinghir</option>
+                    <option value="Ouarzazate">Ouarzazate</option>
+                </select>
+            </div>
+            <div class="cards-grid" id="jobs-grid">
+                <!-- Jobs will be dynamically added here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-Service Sahara</h3>
+                    <p>Connecter les personnes à travers la région du Sahara avec des services de qualité, produits authentiques et opportunités d'emploi.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#products">Produits</a></li>
+                        <li><a href="#jobs">Emplois</a></li>
+                        <li><a href="auth.html">Connexion/Inscription</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contactez-Nous</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Merzouga, Sahara, Maroc</li>
+                        <li><i class="fas fa-phone"></i> +212 600 123 456</li>
+                        <li><i class="fas fa-envelope"></i> info@eservicesahara.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 E-Service Sahara. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add Service Modal -->
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="service-modal-title">Ajouter un Nouveau Service</h2>
+            <form id="serviceForm">
+                <input type="hidden" id="service-id">
+                <div class="form-group">
+                    <label for="service-title">Titre du Service</label>
+                    <input type="text" id="service-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="service-description">Description</label>
+                    <textarea id="service-description" class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="service-price">Prix (MAD)</label>
+                    <input type="number" id="service-price" class="form-control" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="service-category-modal">Catégorie</label>
+                    <select id="service-category-modal" class="form-control" required>
+                        <option value="">Choisir une Catégorie</option>
+                        <option value="Plomberie">Plomberie</option>
+                        <option value="Électricité">Électricité</option>
+                        <option value="Menuiserie">Menuiserie</option>
+                        <option value="Ménage">Ménage</option>
+                        <option value="Jardinage">Jardinage</option>
+                        <option value="Construction">Construction</option>
+                        <option value="Tourisme">Tourisme</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Réparation">Réparation</option>
+                        <option value="Cuisine">Cuisine</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="service-location-modal">Ville</label>
+                    <select id="service-location-modal" class="form-control" required>
+                        <option value="">Choisir une Ville</option>
+                        <option value="Merzouga">Merzouga</option>
+                        <option value="Zagora">Zagora</option>
+                        <option value="Erfoud">Erfoud</option>
+                        <option value="Rissani">Rissani</option>
+                        <option value="Tinghir">Tinghir</option>
+                        <option value="Ouarzazate">Ouarzazate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="service-image">Image du Service (URL)</label>
+                    <input type="text" id="service-image" class="form-control" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-service">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Publier le Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="product-modal-title">Ajouter un Nouveau Produit</h2>
+            <form id="productForm">
+                <input type="hidden" id="product-id">
+                <div class="form-group">
+                    <label for="product-title">Nom du Produit</label>
+                    <input type="text" id="product-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Description</label>
+                    <textarea id="product-description" class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">Prix (MAD)</label>
+                    <input type="number" id="product-price" class="form-control" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-category-modal">Catégorie</label>
+                    <select id="product-category-modal" class="form-control" required>
+                        <option value="">Choisir une Catégorie</option>
+                        <option value="Miel Naturel">Miel Naturel</option>
+                        <option value="Lait Naturel">Lait Naturel</option>
+                        <option value="Dattes">Dattes</option>
+                        <option value="Artisanat">Artisanat</option>
+                        <option value="Tapis">Tapis</option>
+                        <option value="Poterie">Poterie</option>
+                        <option value="Huile d'Argan">Huile d'Argan</option>
+                        <option value="Épices">Épices</option>
+                        <option value="Vêtements Traditionnels">Vêtements Traditionnels</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="product-location-modal">Ville</label>
+                    <select id="product-location-modal" class="form-control" required>
+                        <option value="">Choisir une Ville</option>
+                        <option value="Merzouga">Merzouga</option>
+                        <option value="Zagora">Zagora</option>
+                        <option value="Erfoud">Erfoud</option>
+                        <option value="Rissani">Rissani</option>
+                        <option value="Tinghir">Tinghir</option>
+                        <option value="Ouarzazate">Ouarzazate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="product-image">Image du Produit (URL)</label>
+                    <input type="text" id="product-image" class="form-control" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-product">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Publier le Produit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Job Modal -->
+    <div class="modal" id="jobModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="job-modal-title">Publier une Offre d'Emploi</h2>
+            <form id="jobForm">
+                <input type="hidden" id="job-id">
+                <div class="form-group">
+                    <label for="job-title">Titre du Poste</label>
+                    <input type="text" id="job-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="job-description">Description</label>
+                    <textarea id="job-description" class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="job-price">Salaire Journalier (MAD)</label>
+                    <input type="number" id="job-price" class="form-control" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="job-people">Nombre de Personnes Requises</label>
+                    <input type="number" id="job-people" class="form-control" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="job-tasks">Tâches (séparées par des virgules)</label>
+                    <input type="text" id="job-tasks" class="form-control" placeholder="Tâche 1, Tâche 2, Tâche 3" required>
+                </div>
+                <div class="form-group">
+                    <label for="job-category-modal">Type d'Emploi</label>
+                    <select id="job-category-modal" class="form-control" required>
+                        <option value="">Choisir un Type</option>
+                        <option value="Tourisme">Tourisme</option>
+                        <option value="Construction">Construction</option>
+                        <option value="Agriculture">Agriculture</option>
+                        <option value="Hôtellerie">Hôtellerie</option>
+                        <option value="Artisanat">Artisanat</option>
+                        <option value="Commerce">Commerce</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Enseignement">Enseignement</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="job-location-modal">Ville</label>
+                    <select id="job-location-modal" class="form-control" required>
+                        <option value="">Choisir une Ville</option>
+                        <option value="Merzouga">Merzouga</option>
+                        <option value="Zagora">Zagora</option>
+                        <option value="Erfoud">Erfoud</option>
+                        <option value="Rissani">Rissani</option>
+                        <option value="Tinghir">Tinghir</option>
+                        <option value="Ouarzazate">Ouarzazate</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-job">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Publier l'Offre</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content payment-modal">
+            <span class="close-modal">&times;</span>
+            <div class="payment-header">
+                <h2><i class="fas fa-lock"></i> Paiement Sécurisé</h2>
+                <p>Finalisez votre publication avec un paiement sécurisé</p>
+            </div>
+            
+            <div class="payment-content">
+                <div class="payment-summary">
+                    <div class="summary-item">
+                        <h3 id="payment-item-type">Service</h3>
+                        <p id="payment-item-name">Nom du service/produit</p>
+                    </div>
+                    <div class="price-display">
+                        <span class="price-label">Montant à payer:</span>
+                        <span class="price-amount" id="payment-amount">0</span>
+                        <span class="currency">MAD</span>
+                    </div>
+                </div>
+
+                <form id="paymentForm" class="payment-form">
+                    <div class="payment-methods">
+                        <div class="method-tabs">
+                            <button type="button" class="method-tab active" data-method="card">
+                                <i class="fas fa-credit-card"></i>
+                                Carte Bancaire
+                            </button>
+                            <button type="button" class="method-tab" data-method="paypal">
+                                <i class="fab fa-paypal"></i>
+                                PayPal
+                            </button>
+                        </div>
+
+                        <div class="method-content active" id="card-method">
+                            <div class="form-group">
+                                <label for="card-number">Numéro de Carte</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                    <input type="text" id="card-number" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry-date">Date d'Expiration</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <input type="text" id="expiry-date" class="form-control" placeholder="MM/AA" maxlength="5" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="text" id="cvv" class="form-control" placeholder="123" maxlength="3" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="card-name">Nom sur la Carte</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="card-name" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="method-content" id="paypal-method">
+                            <div class="paypal-info">
+                                <i class="fab fa-paypal fa-3x"></i>
+                                <p>Vous serez redirigé vers PayPal pour compléter votre paiement de manière sécurisée.</p>
+                                <button type="button" class="btn btn-paypal">
+                                    <i class="fab fa-paypal"></i>
+                                    Payer avec PayPal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="security-features">
+                        <div class="security-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Paiement 100% sécurisé</span>
+                        </div>
+                        <div class="security-item">
+                            <i class="fas fa-lock"></i>
+                            <span>Chiffrement SSL</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-payment">Annuler</button>
+                        <button type="submit" class="btn btn-primary btn-pay">
+                            <i class="fas fa-lock"></i>
+                            Payer <span id="pay-amount">0</span> MAD
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Mon Profil</h2>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="profile-first-name">Prénom</label>
+                    <input type="text" id="profile-first-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="profile-last-name">Nom</label>
+                    <input type="text" id="profile-last-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="profile-email">Email</label>
+                    <input type="email" id="profile-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="profile-phone">Téléphone</label>
+                    <input type="text" id="profile-phone" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="profile-description">Description</label>
+                    <textarea id="profile-description" class="form-control" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="profile-location">Ville</label>
+                    <select id="profile-location" class="form-control">
+                        <option value="">Choisir une Ville</option>
+                        <option value="Merzouga">Merzouga</option>
+                        <option value="Zagora">Zagora</option>
+                        <option value="Erfoud">Erfoud</option>
+                        <option value="Rissani">Rissani</option>
+                        <option value="Tinghir">Tinghir</option>
+                        <option value="Ouarzazate">Ouarzazate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="profile-image">Image de Profil (URL)</label>
+                    <input type="text" id="profile-image" class="form-control" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-profile">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Sauvegarder le Profil</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Fonctions pour gérer les détails
+        function viewServiceDetails(serviceId) {
+            window.location.href = `details.html?type=service&id=${serviceId}`;
+        }
+
+        function viewProductDetails(productId) {
+            window.location.href = `details.html?type=product&id=${productId}`;
+        }
+
+        function viewJobDetails(jobId) {
+            window.location.href = `details.html?type=job&id=${jobId}`;
+        }
+
+        function viewProviderProfile(userId) {
+            window.location.href = `details.html?type=profile&id=${userId}`;
+        }
+
+        // Mettre à jour les fonctions existantes pour utiliser les nouvelles fonctions de détails
+        function viewService(serviceId) {
+            viewServiceDetails(serviceId);
+        }
+
+        function contactProvider(userId) {
+            viewProviderProfile(userId);
+        }
+
+        function buyProduct(productId) {
+            viewProductDetails(productId);
+        }
+
+        function contactSeller(userId) {
+            viewProviderProfile(userId);
+        }
+
+        function applyForJob(jobId) {
+            viewJobDetails(jobId);
+        }
+
+        function contactEmployer(userId) {
+            viewProviderProfile(userId);
+        }
+
+        // Mettre à jour la fonction renderServices pour utiliser viewServiceDetails
+        function renderServices() {
+            const services = JSON.parse(localStorage.getItem('services') || '[]');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            servicesGrid.innerHTML = '';
+            
+            if (services.length === 0) {
+                servicesGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-concierge-bell"></i>
+                        <h3>Aucun Service Disponible</h3>
+                        <p>Soyez le premier à ajouter un service dans la région du Sahara!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            services.forEach(service => {
+                const user = users.find(u => u.id === service.userId);
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'card';
+                serviceCard.innerHTML = `
+                    <img src="${service.image}" alt="${service.title}" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">${service.title}</h3>
+                        <p class="card-description">${service.description}</p>
+                        <div class="card-meta">
+                            <span class="card-price">${service.price} MAD</span>
+                            <span class="card-rating">${generateStars(service.rating)}</span>
+                        </div>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i> ${service.location} • ${service.category}
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="viewServiceDetails(${service.id})">Voir Détails</button>
+                            <button class="btn btn-secondary" onclick="viewProviderProfile(${service.userId})">Contacter</button>
+                        </div>
+                    </div>
+                `;
+                servicesGrid.appendChild(serviceCard);
+            });
+        }
+
+        // Mettre à jour la fonction renderProducts pour utiliser viewProductDetails
+        function renderProducts() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            productsGrid.innerHTML = '';
+            
+            if (products.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h3>Aucun Produit Disponible</h3>
+                        <p>Soyez le premier à ajouter un produit du Sahara!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            products.forEach(product => {
+                const user = users.find(u => u.id === product.userId);
+                const productCard = document.createElement('div');
+                productCard.className = 'card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.title}" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">${product.title}</h3>
+                        <p class="card-description">${product.description}</p>
+                        <div class="card-meta">
+                            <span class="card-price">${product.price} MAD</span>
+                            <span class="card-rating">${generateStars(product.rating)}</span>
+                        </div>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i> ${product.location} • ${product.category}
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="viewProductDetails(${product.id})">Acheter Maintenant</button>
+                            <button class="btn btn-secondary" onclick="viewProviderProfile(${product.userId})">Contacter Vendeur</button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Mettre à jour la fonction renderJobs pour utiliser viewJobDetails
+        function renderJobs() {
+            const jobs = JSON.parse(localStorage.getItem('jobs') || '[]');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            jobsGrid.innerHTML = '';
+            
+            if (jobs.length === 0) {
+                jobsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Aucune Offre d'Emploi</h3>
+                        <p>Soyez le premier à poster une offre dans la région du Sahara!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            jobs.forEach(job => {
+                const user = users.find(u => u.id === job.userId);
+                const jobCard = document.createElement('div');
+                jobCard.className = 'card';
+                jobCard.innerHTML = `
+                    <div class="card-content">
+                        <h3 class="card-title">${job.title}</h3>
+                        <p class="card-description">${job.description}</p>
+                        <div class="card-meta">
+                            <span class="card-price">${job.price} MAD/jour</span>
+                            <span>Personnes requises: ${job.peopleNeeded}</span>
+                        </div>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i> ${job.location} • ${job.category}
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="viewJobDetails(${job.id})">Postuler Maintenant</button>
+                            <button class="btn btn-secondary" onclick="viewProviderProfile(${job.userId})">Contacter Employeur</button>
+                        </div>
+                    </div>
+                `;
+                jobsGrid.appendChild(jobCard);
+            });
+        }
+
+        // S'assurer que les fonctions sont disponibles globalement
+        window.viewServiceDetails = viewServiceDetails;
+        window.viewProductDetails = viewProductDetails;
+        window.viewJobDetails = viewJobDetails;
+        window.viewProviderProfile = viewProviderProfile;
+    </script>
+</body>
+</html>

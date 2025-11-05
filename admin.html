@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Service Sahara - Administration</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-page">
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-sun fa-2x"></i>
+                    <h1>E-Service Sahara <span class="admin-badge">Admin</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Retour au Site</a></li>
+                        <li><a href="#" id="admin-logout">Déconnexion</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-container">
+        <div class="admin-sidebar">
+            <div class="admin-profile">
+                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Admin" id="admin-avatar">
+                <h3 id="admin-name">Administrateur</h3>
+                <p>Panel d'Administration</p>
+            </div>
+            <nav class="admin-nav">
+                <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Tableau de Bord
+                </a>
+                <a href="#users" class="nav-item" data-tab="users">
+                    <i class="fas fa-users"></i>
+                    Utilisateurs
+                    <span class="nav-badge" id="users-count">0</span>
+                </a>
+                <a href="#services" class="nav-item" data-tab="services">
+                    <i class="fas fa-concierge-bell"></i>
+                    Services
+                    <span class="nav-badge" id="services-count-admin">0</span>
+                </a>
+                <a href="#products" class="nav-item" data-tab="products">
+                    <i class="fas fa-shopping-bag"></i>
+                    Produits
+                    <span class="nav-badge" id="products-count-admin">0</span>
+                </a>
+                <a href="#jobs" class="nav-item" data-tab="jobs">
+                    <i class="fas fa-briefcase"></i>
+                    Offres d'Emploi
+                    <span class="nav-badge" id="jobs-count-admin">0</span>
+                </a>
+                <a href="#payments" class="nav-item" data-tab="payments">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Paiements
+                    <span class="nav-badge" id="payments-count">0</span>
+                </a>
+                <a href="#reports" class="nav-item" data-tab="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    Rapports
+                </a>
+            </nav>
+        </div>
+
+        <div class="admin-main">
+            <!-- Dashboard Tab -->
+            <div class="admin-tab active" id="dashboard-tab">
+                <div class="admin-header-section">
+                    <h2>Tableau de Bord Administratif</h2>
+                    <p>Vue d'ensemble de la plateforme E-Service Sahara - Données en temps réel</p>
+                </div>
+
+                <!-- Stats Overview -->
+                <div class="stats-grid">
+                    <div class="stat-card admin-stat">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-users">360</div>
+                            <div class="stat-label">Utilisateurs Totaux</div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i> <span id="users-growth">0</span>% ce mois
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card admin-stat">
+                        <div class="stat-icon">
+                            <i class="fas fa-concierge-bell"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-services">790</div>
+                            <div class="stat-label">Services Actifs</div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i> <span id="services-growth">0</span>% ce mois
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="stat-card admin-stat">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-products">180</div>
+                            <div class="stat-label">Produits en Vente</div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i> <span id="products-growth">0</span>% ce mois
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card admin-stat">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-revenue">350</div>
+                            <div class="stat-label">Revenus Totaux (MAD)</div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i> <span id="revenue-growth">0</span>% ce mois
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-row">
+                        <div class="chart-container large">
+                            <div class="chart-header">
+                                <h3>Activité des Utilisateurs</h3>
+                                <div class="chart-actions">
+                                    <select id="activity-period">
+                                        <option value="7">7 derniers jours</option>
+                                        <option value="30" selected>30 derniers jours</option>
+                                        <option value="90">3 derniers mois</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <canvas id="activityChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-row">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Répartition par Catégorie</h3>
+                            </div>
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Top Villes</h3>
+                            </div>
+                            <canvas id="citiesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Performance -->
+                <div class="dashboard-bottom">
+                    <div class="activity-section">
+                        <h3>Activité Récente</h3>
+                        <div class="activity-list" id="recent-activity">
+                            <!-- Activity items will be added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="performance-section">
+                        <h3>Performance de la Plateforme</h3>
+                        <div class="performance-stats">
+                            <div class="performance-item">
+                                <div class="performance-label">Taux de Conversion</div>
+                                <div class="performance-value">24.5%</div>
+                                <div class="performance-bar">
+                                    <div class="performance-fill" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            <div class="performance-item">
+                                <div class="performance-label">Temps de Réponse Moyen</div>
+                                <div class="performance-value">2.3h</div>
+                                <div class="performance-bar">
+                                    <div class="performance-fill" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div class="performance-item">
+                                <div class="performance-label">Satisfaction Clients</div>
+                                <div class="performance-value">4.7/5</div>
+                                <div class="performance-bar">
+                                    <div class="performance-fill" style="width: 94%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>Actions Rapides</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn" onclick="showTab('users')">
+                            <i class="fas fa-user-cog"></i>
+                            Gérer les Utilisateurs
+                        </button>
+                        <button class="action-btn" onclick="showTab('services')">
+                            <i class="fas fa-tools"></i>
+                            Modérer les Services
+                        </button>
+                        <button class="action-btn" onclick="showTab('products')">
+                            <i class="fas fa-store"></i>
+                            Vérifier les Produits
+                        </button>
+                        <button class="action-btn" onclick="showTab('jobs')">
+                            <i class="fas fa-briefcase"></i>
+                            Superviser les Offres
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div class="admin-tab" id="users-tab">
+                <div class="admin-header-section">
+                    <h2>Gestion des Utilisateurs</h2>
+                    <p>Gérez tous les utilisateurs de la plateforme</p>
+                </div>
+
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="user-search" placeholder="Rechercher un utilisateur...">
+                    </div>
+                    <div class="filter-controls">
+                        <select id="user-role-filter">
+                            <option value="">Tous les rôles</option>
+                            <option value="user">Utilisateur</option>
+                            <option value="admin">Administrateur</option>
+                        </select>
+                        <select id="user-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="active">Actif</option>
+                            <option value="inactive">Inactif</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table" id="users-table">
+                        <thead>
+                            <tr>
+                                <th>Utilisateur</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Ville</th>
+                                <th>Note</th>
+                                <th>Inscription</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Users will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-pagination">
+                    <button class="pagination-btn" id="prev-page">Précédent</button>
+                    <span class="pagination-info" id="page-info">Page 1 sur 1</span>
+                    <button class="pagination-btn" id="next-page">Suivant</button>
+                </div>
+            </div>
+
+            <!-- Services Tab -->
+            <div class="admin-tab" id="services-tab">
+                <div class="admin-header-section">
+                    <h2>Gestion des Services</h2>
+                    <p>Supervisez tous les services publiés</p>
+                </div>
+
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="service-search" placeholder="Rechercher un service...">
+                    </div>
+                    <div class="filter-controls">
+                        <select id="service-category-filter">
+                            <option value="">Toutes les catégories</option>
+                            <option value="Plomberie">Plomberie</option>
+                            <option value="Électricité">Électricité</option>
+                            <option value="Menuiserie">Menuiserie</option>
+                            <option value="Ménage">Ménage</option>
+                        </select>
+                        <select id="service-status-filter">
+                            <option value="">Tous les statuts</option>
+                            <option value="active">Actif</option>
+                            <option value="pending">En attente</option>
+                            <option value="rejected">Rejeté</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table" id="services-table">
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Prestataire</th>
+                                <th>Catégorie</th>
+                                <th>Ville</th>
+                                <th>Prix</th>
+                                <th>Note</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Services will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div class="admin-tab" id="products-tab">
+                <div class="admin-header-section">
+                    <h2>Gestion des Produits</h2>
+                    <p>Supervisez tous les produits en vente</p>
+                </div>
+
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="product-search" placeholder="Rechercher un produit...">
+                    </div>
+                    <div class="filter-controls">
+                       
+                        <select id="product-category-filter">
+                            <option value="">Toutes les catégories</option>
+                            <option value="Miel Naturel">Miel Naturel</option>
+                            <option value="Lait Naturel">Lait Naturel</option>
+                            <option value="Dattes">Dattes</option>
+                            <option value="Artisanat">Artisanat</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table" id="products-table">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Vendeur</th>
+                                <th>Catégorie</th>
+                                <th>Ville</th>
+                                <th>Prix</th>
+                                <th>Note</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Products will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Jobs Tab -->
+            <div class="admin-tab" id="jobs-tab">
+                <div class="admin-header-section">
+                    <h2>Gestion des Offres d'Emploi</h2>
+                    <p>Supervisez toutes les offres d'emploi</p>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table" id="jobs-table">
+                        <thead>
+                            <tr>
+                                <th>Poste</th>
+                                <th>Employeur</th>
+                                <th>Type</th>
+                                <th>Ville</th>
+                                <th>Salaire</th>
+                                <th>Personnes</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Jobs will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payments Tab -->
+            <div class="admin-tab" id="payments-tab">
+                <div class="admin-header-section">
+                    <h2>Historique des Paiements</h2>
+                    <p>Suivez tous les paiements effectués</p>
+                </div>
+
+                <div class="payment-stats">
+                    <div class="payment-stat-card">
+                        <div class="payment-stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="payment-stat-content">
+                            <div class="payment-stat-amount" id="total-payments">0 MAD</div>
+                            <div class="payment-stat-label">Chiffre d'Affaires Total</div>
+                        </div>
+                    </div>
+                    <div class="payment-stat-card">
+                        <div class="payment-stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="payment-stat-content">
+                            <div class="payment-stat-amount" id="monthly-payments">0 MAD</div>
+                            <div class="payment-stat-label">Ce Mois</div>
+                        </div>
+                    </div>
+                    <div class="payment-stat-card">
+                        <div class="payment-stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="payment-stat-content">
+                            <div class="payment-stat-amount" id="avg-transaction">0 MAD</div>
+                            <div class="payment-stat-label">Transaction Moyenne</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table" id="payments-table">
+                        <thead>
+                            <tr>
+                                <th>ID Paiement</th>
+                                <th>Utilisateur</th>
+                                <th>Type</th>
+                                <th>Article</th>
+                                <th>Montant</th>
+                                <th>Date</th>
+                                <th>Statut</th>
+                                <th>Méthode</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Payments will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div class="admin-tab" id="reports-tab">
+                <div class="admin-header-section">
+                    <h2>Rapports et Statistiques</h2>
+                    <p>Analyses détaillées de la plateforme</p>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>Performance Mensuelle</h3>
+                        <canvas id="monthlyReportChart"></canvas>
+                    </div>
+                    <div class="report-card">
+                        <h3>Répartition des Revenus</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>Top Prestataires</h3>
+                        <div class="top-providers" id="top-providers">
+                            <!-- Top providers will be added here -->
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <h3>Statistiques Géographiques</h3>
+                        <div class="geo-stats" id="geo-stats">
+                            <!-- Geographic stats will be added here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-section">
+                    <h3>Exporter les Données</h3>
+                    <div class="export-actions">
+                        <button class="btn btn-primary" onclick="exportData('excel')">
+                            <i class="fas fa-file-excel"></i>
+                            Exporter en Excel
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportData('pdf')">
+                            <i class="fas fa-file-pdf"></i>
+                            Générer PDF
+                        </button>
+                        <button class="btn btn-secondary" onclick="generateFullReport()">
+                            <i class="fas fa-chart-line"></i>
+                            Rapport Complet
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced admin functionality with charts and analytics
+        let currentPage = 1;
+        const itemsPerPage = 10;
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.nav-item[data-tab="${tabName}"]`).classList.add('active');
+            
+            // Load tab data
+            loadTabData(tabName);
+        }
+
+        function loadTabData(tabName) {
+            switch(tabName) {
+                case 'dashboard':
+                    loadDashboardData();
+                    break;
+                case 'users':
+                    loadUsersData();
+                    break;
+                case 'services':
+                    loadServicesData();
+                    break;
+                case 'products':
+                    loadProductsData();
+                    break;
+                case 'jobs':
+                    loadJobsData();
+                    break;
+                case 'payments':
+                    loadPaymentsData();
+                    break;
+                case 'reports':
+                    loadReportsData();
+                    break;
+            }
+        }
+
+        function generateRandomData() {
+            // Generate random growth percentages
+            const usersGrowth = (Math.random() * 15 + 5).toFixed(1);
+            const servicesGrowth = (Math.random() * 12 + 3).toFixed(1);
+            const productsGrowth = (Math.random() * 20 + 8).toFixed(1);
+            const revenueGrowth = (Math.random() * 25 + 10).toFixed(1);
+
+            return {
+                usersGrowth,
+                servicesGrowth,
+                productsGrowth,
+                revenueGrowth
+            };
+        }
+
+        function loadDashboardData() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const services = JSON.parse(localStorage.getItem('services') || '[]');
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const jobs = JSON.parse(localStorage.getItem('jobs') || '[]');
+            const payments = JSON.parse(localStorage.getItem('payments') || '[]');
+            
+            const randomData = generateRandomData();
+            
+            // Update counts with random data for demo
+            const totalUsers = users.length + Math.floor(Math.random() * 50);
+            const totalServices = services.length + Math.floor(Math.random() * 30);
+            const totalProducts = products.length + Math.floor(Math.random() * 25);
+            const totalRevenue = payments.reduce((sum, payment) => sum + payment.amount, 0) + Math.floor(Math.random() * 10000);
+            
+            document.getElementById('total-users').textContent = totalUsers;
+            document.getElementById('total-services').textContent = totalServices;
+            document.getElementById('total-products').textContent = totalProducts;
+            document.getElementById('total-revenue').textContent = totalRevenue.toLocaleString();
+            
+            // Update growth percentages
+            document.getElementById('users-growth').textContent = randomData.usersGrowth;
+            document.getElementById('services-growth').textContent = randomData.servicesGrowth;
+            document.getElementById('products-growth').textContent = randomData.productsGrowth;
+            document.getElementById('revenue-growth').textContent = randomData.revenueGrowth;
+            
+            // Update navigation badges
+            document.getElementById('users-count').textContent = totalUsers;
+            document.getElementById('services-count-admin').textContent = totalServices;
+            document.getElementById('products-count-admin').textContent = totalProducts;
+            document.getElementById('jobs-count-admin').textContent = jobs.length;
+            document.getElementById('payments-count').textContent = payments.length;
+            
+            // Load charts
+            loadCharts();
+            
+            // Load recent activity
+            loadRecentActivity();
+        }
+
+        function loadCharts() {
+            // Activity Chart
+            const activityCtx = document.getElementById('activityChart').getContext('2d');
+            const activityData = generateActivityData();
+            
+            new Chart(activityCtx, {
+                type: 'line',
+                data: {
+                    labels: activityData.labels,
+                    datasets: [
+                        {
+                            label: 'Nouveaux Utilisateurs',
+                            data: activityData.users,
+                            borderColor: '#e76f51',
+                            backgroundColor: 'rgba(231, 111, 81, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Nouveaux Services',
+                            data: activityData.services,
+                            borderColor: '#2a9d8f',
+                            backgroundColor: 'rgba(42, 157, 143, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Category Chart
+            const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+            new Chart(categoryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Plomberie', 'Électricité', 'Menuiserie', 'Ménage', 'Tourisme', 'Autres'],
+                    datasets: [{
+                        data: [25, 20, 15, 18, 12, 10],
+                        backgroundColor: [
+                            '#e76f51',
+                            '#2a9d8f',
+                            '#fcbf49',
+                            '#264653',
+                            '#d62828',
+                            '#b08968'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Cities Chart
+            const citiesCtx = document.getElementById('citiesChart').getContext('2d');
+            new Chart(citiesCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Merzouga', 'Zagora', 'Erfoud', 'Rissani', 'Tinghir'],
+                    datasets: [{
+                        label: 'Activités',
+                        data: [45, 32, 28, 22, 18],
+                        backgroundColor: '#e76f51'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        function generateActivityData() {
+            const labels = [];
+            const users = [];
+            const services = [];
+            
+            // Generate data for last 30 days
+            for (let i = 29; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }));
+                
+                // Random data with some trend
+                users.push(Math.floor(Math.random() * 10) + 5);
+                services.push(Math.floor(Math.random() * 8) + 3);
+            }
+            
+            return { labels, users, services };
+        }
+
+        function loadRecentActivity() {
+            const activityList = document.getElementById('recent-activity');
+            const activities = generateRecentActivities();
+            
+            let activityHTML = '';
+            
+            activities.forEach(activity => {
+                activityHTML += `
+                    <div class="activity-item">
+                        <div class="activity-icon ${activity.type}">
+                            <i class="${activity.icon}"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>${activity.message}</p>
+                            <span class="activity-time">${activity.time}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            activityList.innerHTML = activityHTML;
+        }
+
+        function generateRecentActivities() {
+            const activities = [];
+            const types = ['new-user', 'new-service', 'new-product', 'payment', 'warning'];
+            const icons = ['fas fa-user-plus', 'fas fa-concierge-bell', 'fas fa-shopping-bag', 'fas fa-money-bill-wave', 'fas fa-exclamation-triangle'];
+            const messages = [
+                'Nouvel utilisateur inscrit: Mohamed Ali',
+                'Service de plomberie ajouté par Ahmed Benali',
+                'Produit "Miel Naturel" publié par Fatima Zahra',
+                'Paiement de 350 MAD effectué pour un service',
+                'Signalement: Service nécessite modération',
+                'Utilisateur premium activé: Karim El Fassi',
+                'Nouvelle offre d\'emploi: Guide touristique',
+                'Produit épuisé: Dattes Medjool',
+                'Avis 5 étoiles pour service de menuiserie',
+                'Problème technique résolu: Page de paiement'
+            ];
+            
+            const times = ['Il y a 2 min', 'Il y a 15 min', 'Il y a 1h', 'Il y a 3h', 'Il y a 6h', 'Aujourd\'hui', 'Hier'];
+            
+            for (let i = 0; i < 8; i++) {
+                const typeIndex = Math.floor(Math.random() * types.length);
+                activities.push({
+                    type: types[typeIndex],
+                    icon: icons[typeIndex],
+                    message: messages[Math.floor(Math.random() * messages.length)],
+                    time: times[Math.floor(Math.random() * times.length)]
+                });
+            }
+            
+            return activities;
+        }
+
+        function loadUsersData() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const usersTable = document.getElementById('users-table').querySelector('tbody');
+            
+            // Add some random users for demo
+            const demoUsers = generateDemoUsers();
+            const allUsers = [...users, ...demoUsers];
+            
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const paginatedUsers = allUsers.slice(startIndex, startIndex + itemsPerPage);
+            
+            usersTable.innerHTML = paginatedUsers.map(user => `
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <img src="${user.image}" alt="${user.firstName}">
+                            <div>
+                                <strong>${user.firstName} ${user.lastName}</strong>
+                                <small>${user.role}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${user.email}</td>
+                    <td>${user.phone || 'Non renseigné'}</td>
+                    <td>${user.location || 'Non renseigné'}</td>
+                    <td>
+                        <span class="rating">${'★'.repeat(Math.floor(user.rating))}${user.rating % 1 >= 0.5 ? '½' : ''}</span>
+                        <small>${user.rating || 0}/5</small>
+                    </td>
+                    <td>${new Date(user.joinDate || Date.now()).toLocaleDateString('fr-FR')}</td>
+                    <td>
+                        <span class="status-badge active">Actif</span>
+                    </td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="btn-action view" onclick="viewUser(${user.id})">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-action edit" onclick="editUser(${user.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-action delete" onclick="deleteUser(${user.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            updatePagination(allUsers.length);
+        }
+
+        function generateDemoUsers() {
+            const firstNames = ['Karim', 'Fatima', 'Youssef', 'Aicha', 'Hassan', 'Nadia', 'Omar', 'Leila', 'Rachid', 'Samira'];
+            const lastNames = ['El Fassi', 'Benjelloun', 'Alaoui', 'Mansouri', 'Berrada', 'Tazi', 'Sbai', 'Cherkaoui', 'Lahlou', 'Bennani'];
+            const cities = ['Merzouga', 'Zagora', 'Erfoud', 'Rissani', 'Tinghir', 'Ouarzazate'];
+            
+            return Array.from({ length: 25 }, (_, i) => ({
+                id: 1000 + i,
+                firstName: firstNames[Math.floor(Math.random() * firstNames.length)],
+                lastName: lastNames[Math.floor(Math.random() * lastNames.length)],
+                email: `user${1000 + i}@example.com`,
+                phone: `+212 6${Math.floor(Math.random() * 100000000).toString().padStart(8, '0')}`,
+                location: cities[Math.floor(Math.random() * cities.length)],
+                rating: (Math.random() * 2 + 3).toFixed(1),
+                image: `https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 50)}.jpg`,
+                role: 'user',
+                joinDate: new Date(Date.now() - Math.floor(Math.random() * 90 * 24 * 60 * 60 * 1000)).toISOString()
+            }));
+        }
+
+        function updatePagination(totalItems) {
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            document.getElementById('page-info').textContent = `Page ${currentPage} sur ${totalPages}`;
+            document.getElementById('prev-page').disabled = currentPage === 1;
+            document.getElementById('next-page').disabled = currentPage === totalPages;
+        }
+
+        function loadServicesData() {
+            const services = JSON.parse(localStorage.getItem('services') || '[]');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const servicesTable = document.getElementById('services-table').querySelector('tbody');
+            
+            // Add demo services
+            const demoServices = generateDemoServices();
+            const allServices = [...services, ...demoServices];
+            
+            servicesTable.innerHTML = allServices.map(service => {
+                const user = users.find(u => u.id === service.userId) || { firstName: 'Utilisateur', lastName: '' };
+                return `
+                    <tr>
+                        <td>
+                            <div class="service-cell">
+                                <img src="${service.image}" alt="${service.title}">
+                                <div>
+                                    <strong>${service.title}</strong>
+                                    <small>${service.description.substring(0, 50)}...</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${user.firstName} ${user.lastName}</td>
+                        <td>${service.category}</td>
+                        <td>${service.location}</td>
+                        <td>${service.price} MAD</td>
+                        <td>
+                            <span class="rating">${'★'.repeat(Math.floor(service.rating))}${service.rating % 1 >= 0.5 ? '½' : ''}</span>
+                            <small>${service.rating}/5</small>
+                        </td>
+                        <td>
+                            <span class="status-badge active">Actif</span>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn-action view" onclick="viewService(${service.id})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action delete" onclick="deleteService(${service.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function generateDemoServices() {
+            const categories = ['Plomberie', 'Électricité', 'Menuiserie', 'Ménage', 'Jardinage', 'Construction', 'Tourisme'];
+            const cities = ['Merzouga', 'Zagora', 'Erfoud', 'Rissani', 'Tinghir'];
+            const titles = [
+                'Réparation urgente de plomberie',
+                'Installation électrique complète',
+                'Menuiserie sur mesure',
+                'Service de ménage professionnel',
+                'Entretien de jardin et oasis',
+                'Guide touristique expérimenté',
+                'Transport de marchandises'
+            ];
+            
+            return Array.from({ length: 20 }, (_, i) => ({
+                id: 2000 + i,
+                userId: 1000 + Math.floor(Math.random() * 25),
+                title: titles[Math.floor(Math.random() * titles.length)],
+                description: 'Service professionnel de qualité avec des années d\'expérience dans la région du Sahara.',
+                price: Math.floor(Math.random() * 500) + 50,
+                location: cities[Math.floor(Math.random() * cities.length)],
+                rating: (Math.random() * 2 + 3).toFixed(1),
+                image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                category: categories[Math.floor(Math.random() * categories.length)]
+            }));
+        }
+
+        function loadProductsData() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const productsTable = document.getElementById('products-table').querySelector('tbody');
+            
+            // Add demo products
+            const demoProducts = generateDemoProducts();
+            const allProducts = [...products, ...demoProducts];
+            
+            productsTable.innerHTML = allProducts.map(product => {
+                const user = users.find(u => u.id === product.userId) || { firstName: 'Vendeur', lastName: '' };
+                return `
+                    <tr>
+                        <td>
+                            <div class="product-cell">
+                                <img src="${product.image}" alt="${product.title}">
+                                <div>
+                                    <strong>${product.title}</strong>
+                                    <small>${product.description.substring(0, 50)}...</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${user.firstName} ${user.lastName}</td>
+                        <td>${product.category}</td>
+                        <td>${product.location}</td>
+                        <td>${product.price} MAD</td>
+                        <td>
+                            <span class="rating">${'★'.repeat(Math.floor(product.rating))}${product.rating % 1 >= 0.5 ? '½' : ''}</span>
+                            <small>${product.rating}/5</small>
+                        </td>
+                        <td>
+                            <span class="status-badge active">Actif</span>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn-action view" onclick="viewProduct(${product.id})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action delete" onclick="deleteProduct(${product.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function generateDemoProducts() {
+            const categories = ['Miel Naturel', 'Lait Naturel', 'Dattes', 'Artisanat', 'Tapis', 'Huile d\'Argan', 'Épices'];
+            const cities = ['Merzouga', 'Zagora', 'Erfoud', 'Rissani', 'Tinghir'];
+            
+            return Array.from({ length: 15 }, (_, i) => ({
+                id: 3000 + i,
+                userId: 1000 + Math.floor(Math.random() * 25),
+                title: `Produit ${categories[Math.floor(Math.random() * categories.length)]} ${i + 1}`,
+                description: 'Produit authentique du Sahara, de qualité supérieure et 100% naturel.',
+                price: Math.floor(Math.random() * 200) + 20,
+                location: cities[Math.floor(Math.random() * cities.length)],
+                rating: (Math.random() * 2 + 3).toFixed(1),
+                image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                category: categories[Math.floor(Math.random() * categories.length)]
+            }));
+        }
+
+        function loadJobsData() {
+            const jobs = JSON.parse(localStorage.getItem('jobs') || '[]');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const jobsTable = document.getElementById('jobs-table').querySelector('tbody');
+            
+            jobsTable.innerHTML = jobs.map(job => {
+                const user = users.find(u => u.id === job.userId);
+                return `
+                    <tr>
+                        <td>
+                            <div class="job-cell">
+                                <div>
+                                    <strong>${job.title}</strong>
+                                    <small>${job.description.substring(0, 50)}...</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${user ? `${user.firstName} ${user.lastName}` : 'Employeur'}</td>
+                        <td>${job.category}</td>
+                        <td>${job.location}</td>
+                        <td>${job.price} MAD/jour</td>
+                        <td>${job.peopleNeeded} personnes</td>
+                        <td>
+                            <span class="status-badge active">Actif</span>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn-action view" onclick="viewJob(${job.id})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action delete" onclick="deleteJob(${job.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function loadPaymentsData() {
+            const payments = JSON.parse(localStorage.getItem('payments') || '[]');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const paymentsTable = document.getElementById('payments-table').querySelector('tbody');
+            
+            // Generate demo payments
+            const demoPayments = generateDemoPayments();
+            const allPayments = [...payments, ...demoPayments];
+            
+            // Update payment stats
+            const totalAmount = allPayments.reduce((sum, payment) => sum + payment.amount, 0);
+            const monthlyAmount = allPayments
+                .filter(p => new Date(p.date).getMonth() === new Date().getMonth())
+                .reduce((sum, payment) => sum + payment.amount, 0);
+            const avgTransaction = allPayments.length > 0 ? totalAmount / allPayments.length : 0;
+            
+            document.getElementById('total-payments').textContent = `${totalAmount.toLocaleString()} MAD`;
+            document.getElementById('monthly-payments').textContent = `${monthlyAmount.toLocaleString()} MAD`;
+            document.getElementById('avg-transaction').textContent = `${avgTransaction.toFixed(0)} MAD`;
+            
+            paymentsTable.innerHTML = allPayments.map(payment => {
+                const user = users.find(u => u.id === payment.userId) || { firstName: 'Utilisateur', lastName: '' };
+                return `
+                    <tr>
+                        <td>#${payment.id}</td>
+                        <td>${user.firstName} ${user.lastName}</td>
+                        <td>${payment.type}</td>
+                        <td>${payment.itemName}</td>
+                        <td>${payment.amount} MAD</td>
+                        <td>${new Date(payment.date).toLocaleDateString('fr-FR')}</td>
+                        <td>
+                            <span class="status-badge completed">Complété</span>
+                        </td>
+                        <td>
+                            <span class="payment-method">${payment.method || 'Carte'}</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function generateDemoPayments() {
+            const types = ['service', 'product', 'job'];
+            const methods = ['Carte', 'PayPal', 'Carte'];
+            const items = ['Service de Plomberie', 'Miel Naturel', 'Guide Touristique', 'Menuiserie sur mesure', 'Dattes Premium'];
+            
+            return Array.from({ length: 50 }, (_, i) => ({
+                id: 4000 + i,
+                userId: 1000 + Math.floor(Math.random() * 25),
+                type: types[Math.floor(Math.random() * types.length)],
+                itemName: items[Math.floor(Math.random() * items.length)],
+                amount: Math.floor(Math.random() * 500) + 50,
+                date: new Date(Date.now() - Math.floor(Math.random() * 90 * 24 * 60 * 60 * 1000)).toISOString(),
+                status: 'completed',
+                method: methods[Math.floor(Math.random() * methods.length)]
+            }));
+        }
+
+        function loadReportsData() {
+            // Monthly Report Chart
+            const monthlyCtx = document.getElementById('monthlyReportChart').getContext('2d');
+            new Chart(monthlyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
+                    datasets: [{
+                        label: 'Revenus (MAD)',
+                        data: [12000, 19000, 15000, 25000, 22000, 30000, 35000, 32000, 28000, 40000, 38000, 45000],
+                        backgroundColor: '#e76f51'
+                    }]
+                },
+                options: {
+                    responsive: true
+                }
+            });
+
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Services', 'Produits', 'Emplois'],
+                    datasets: [{
+                        data: [65, 25, 10],
+                        backgroundColor: ['#e76f51', '#2a9d8f', '#fcbf49']
+                    }]
+                },
+                options: {
+                    responsive: true
+                }
+            });
+
+            // Load top providers
+            loadTopProviders();
+            loadGeoStats();
+        }
+
+        function loadTopProviders() {
+            const providers = [
+                { name: 'Ahmed Benali', services: 24, rating: 4.8, revenue: '12,400 MAD' },
+                { name: 'Fatima Zahra', services: 18, rating: 4.9, revenue: '9,800 MAD' },
+                { name: 'Mohamed El Amrani', services: 15, rating: 4.7, revenue: '8,200 MAD' },
+                { name: 'Karim El Fassi', services: 12, rating: 4.6, revenue: '6,500 MAD' }
+            ];
+            
+            const providersHTML = providers.map(provider => `
+                <div class="provider-item">
+                    <div class="provider-info">
+                        <strong>${provider.name}</strong>
+                        <div class="provider-stats">
+                            <span>${provider.services} services</span>
+                            <span class="rating">${'★'.repeat(5)} ${provider.rating}/5</span>
+                        </div>
+                    </div>
+                    <div class="provider-revenue">${provider.revenue}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('top-providers').innerHTML = providersHTML;
+        }
+
+        function loadGeoStats() {
+            const stats = [
+                { city: 'Merzouga', users: 45, services: 32, revenue: '28,400 MAD' },
+                { city: 'Zagora', users: 38, services: 28, revenue: '22,100 MAD' },
+                { city: 'Erfoud', users: 32, services: 24, revenue: '18,900 MAD' },
+                { city: 'Rissani', users: 25, services: 18, revenue: '14,200 MAD' }
+            ];
+            
+            const statsHTML = stats.map(stat => `
+                <div class="geo-stat">
+                    <div class="geo-city">${stat.city}</div>
+                    <div class="geo-details">
+                        <span>${stat.users} utilisateurs</span>
+                        <span>${stat.services} services</span>
+                        <span class="geo-revenue">${stat.revenue}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('geo-stats').innerHTML = statsHTML;
+        }
+
+        // Admin action functions
+        function viewUser(userId) {
+            alert(`Voir les détails de l'utilisateur ${userId}`);
+        }
+
+        function editUser(userId) {
+            alert(`Modifier l'utilisateur ${userId}`);
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur?')) {
+                let users = JSON.parse(localStorage.getItem('users') || '[]');
+                users = users.filter(user => user.id !== userId);
+                localStorage.setItem('users', JSON.stringify(users));
+                loadUsersData();
+                loadDashboardData();
+            }
+        }
+
+        function viewService(serviceId) {
+            alert(`Voir les détails du service ${serviceId}`);
+        }
+
+        function deleteService(serviceId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce service?')) {
+                let services = JSON.parse(localStorage.getItem('services') || '[]');
+                services = services.filter(service => service.id !== serviceId);
+                localStorage.setItem('services', JSON.stringify(services));
+                loadServicesData();
+                loadDashboardData();
+            }
+        }
+
+        function viewProduct(productId) {
+            alert(`Voir les détails du produit ${productId}`);
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce produit?')) {
+                let products = JSON.parse(localStorage.getItem('products') || '[]');
+                products = products.filter(product => product.id !== productId);
+                localStorage.setItem('products', JSON.stringify(products));
+                loadProductsData();
+                loadDashboardData();
+            }
+        }
+
+        function viewJob(jobId) {
+            alert(`Voir les détails de l'offre ${jobId}`);
+        }
+
+        function deleteJob(jobId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette offre d'emploi?')) {
+                let jobs = JSON.parse(localStorage.getItem('jobs') || '[]');
+                jobs = jobs.filter(job => job.id !== jobId);
+                localStorage.setItem('jobs', JSON.stringify(jobs));
+                loadJobsData();
+                loadDashboardData();
+            }
+        }
+
+        function exportData(format) {
+            alert(`Export des données en format ${format.toUpperCase()} en cours...`);
+            // In a real application, this would generate and download the file
+        }
+
+        function generateFullReport() {
+            alert('Génération du rapport complet...');
+            // In a real application, this would generate a comprehensive report
+        }
+
+        // Initialize admin panel
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if user is admin
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (currentUser.role !== 'admin') {
+                window.location.href = 'auth.html';
+                return;
+            }
+
+            // Set admin name
+            document.getElementById('admin-name').textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+            
+            // Load dashboard data
+            loadDashboardData();
+            
+            // Navigation event listeners
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const tabName = item.getAttribute('data-tab');
+                    showTab(tabName);
+                });
+            });
+            
+            // Pagination
+            document.getElementById('prev-page').addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    loadUsersData();
+                }
+            });
+            
+            document.getElementById('next-page').addEventListener('click', () => {
+                currentPage++;
+                loadUsersData();
+            });
+            
+            // Logout
+            document.getElementById('admin-logout').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.setItem('isLoggedIn', 'false');
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>
